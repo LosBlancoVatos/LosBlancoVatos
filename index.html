@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 4 Semaines - Clément Truchot - Val'Aïgo</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+        }
+
+        /* --- ANIMATIONS AU SCROLL --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            view-timeline-name: --section;
+            view-timeline-axis: block;
+            animation-name: fadeInUp;
+            animation-fill-mode: both;
+            animation-timeline: --section;
+            animation-range: entry 10% cover 30%;
+        }
+
+        /* --- STYLE GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.95);
+            padding: 1rem 5%; display: flex; justify-content: space-between;
+            z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        nav .brand { font-weight: 800; color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { text-decoration: none; color: var(--text); font-weight: 500; }
+
+        header {
+            height: 60vh; background: linear-gradient(rgba(30, 64, 175, 0.9), rgba(14, 165, 233, 0.8)), 
+            url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80') center/cover;
+            color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+
+        section { padding: 80px 10%; }
+        h2 { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--primary); }
+
+        /* --- GRILLE 4 SEMAINES --- */
+        .weeks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .week-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 6px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .week-card:hover { transform: translateY(-10px); }
+        .week-card h3 { color: var(--secondary); margin-bottom: 15px; font-size: 1.4rem; }
+        .week-card .tag { 
+            display: inline-block; padding: 4px 12px; background: #e0f2fe; 
+            color: var(--primary); border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px;
+        }
+
+        /* --- FOCUS TECHNIQUE --- */
+        .focus-box {
+            background: var(--primary); color: white; padding: 40px; border-radius: 20px;
+            display: flex; flex-wrap: wrap; gap: 30px; align-items: center;
+        }
+        .focus-content { flex: 1; min-width: 300px; }
+
+        footer { background: #0f172a; color: white; padding: 40px; text-align: center; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">CLEMENT TRUCHOT</div>
+        <ul>
+            <li><a href="#parcours">Mon Parcours</a></li>
+            <li><a href="#semaines">Les 4 Semaines</a></li>
+            <li><a href="#bilan">Bilan</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1 class="reveal">Stage de 4 Semaines</h1>
+        <p class="reveal">Pôle Social - Communauté de Communes Val'Aïgo</p>
+    </header>
+
+    <!-- PRESENTATION -->
+    <section id="parcours">
+        <h2 class="reveal">Le Contexte du Stage</h2>
+        <div class="focus-box reveal">
+            <div class="focus-content">
+                <h3>Immersion en Collectivité Territoriale</h3>
+                <p>Durant ce mois complet au sein de Val'Aïgo, j'ai pu observer comment l'informatique sert de colonne vertébrale à l'action sociale. Contrairement à la maintenance classique, mon parcours a été axé sur l'organisation des flux de données, la sécurité des usagers et l'assistance numérique.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LES 4 SEMAINES -->
+    <section id="semaines">
+        <h2 class="reveal">Déroulement du mois</h2>
+        <div class="weeks-container">
+            
+            <div class="week-card reveal">
+                <span class="tag">SEMAINE 1</span>
+                <h3>Découverte & Intégration</h3>
+                <p>Analyse de l'écosystème numérique de la collectivité. Compréhension des droits d'accès des agents du Pôle Social et des protocoles de confidentialité.</p>
+            </div>
+
+            <div class="week-card reveal">
+                <span class="tag">SEMAINE 2</span>
+                <h3>Gestion Applicative</h3>
+                <p>Immersion dans les logiciels métiers. J'ai suivi comment sont gérés les dossiers d'aide sociale de manière dématérialisée pour gagner en efficacité.</p>
+            </div>
+
+            <div class="week-card reveal">
+                <span class="tag">SEMAINE 3</span>
+                <h3>Inclusion Numérique</h3>
+                <p>Observation de l'aide aux citoyens. Comment le numérique permet de recréer du lien social et d'accompagner les personnes en difficulté administrative.</p>
+            </div>
+
+            <div class="week-card reveal">
+                <span class="tag">SEMAINE 4</span>
+                <h3>Infrastructure & Bilan</h3>
+                <p>Étude de la liaison réseau entre les différents pôles de Val'Aïgo et synthèse des compétences acquises en vue de mon orientation MTNE.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BILAN -->
+    <section id="bilan">
+        <h2 class="reveal">Ce que j'en retire</h2>
+        <div class="focus-box reveal" style="background: var(--accent);">
+            <div class="focus-content">
+                <p>Ces 4 semaines m'ont permis de comprendre que le métier d'informaticien en collectivité demande une grande polyvalence : il faut être technicien, mais aussi comprendre les besoins humains. La protection des données est ici un enjeu majeur, car nous traitons des informations personnelles sensibles. Ce stage confirme mon envie d'évoluer dans le secteur numérique.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Clément Truchot - Élève de Seconde MTNE</p>
+        <p style="opacity: 0.5; font-size: 0.8rem; margin-top: 10px;">Projet de présentation de stage - 2026</p>
+    </footer>
+
+</body>
+</html>
